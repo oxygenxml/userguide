@@ -33,8 +33,8 @@
              <p>
                <dl id="dl_rkk_mnm_2hc">
                  <dlentry>
-                   <dt><codeph>add_dita_reference_to_ditamap</codeph> (Not Available for Web
-                      Author)</dt>
+                   <dt><codeph>add_dita_reference_to_ditamap</codeph> (Not available for Web
+                    Author)</dt>
                    <dd>Modifies the DITA map currently opened in the <uicontrol>DITA Maps
                        Manager</uicontrol> view and adds a topic reference to it.</dd>
                  </dlentry>
@@ -55,14 +55,14 @@
                     the <uicontrol>Author</uicontrol> visual editing mode.</dd>
                  </dlentry>
                   <dlentry>
-                    <dt><codeph>copy_move_rename_path</codeph> (Not Available for Web Author)</dt>
+                    <dt><codeph>copy_move_rename_path</codeph> (Not available for Web Author)</dt>
                     <dd>Copies, moves, or renames a local file or folder path. When used in
                         <b>Oxygen</b> 28.1 or newer, if the <b>Main Files</b> feature is enabled in
                       the application, references to the moved or renamed resource are automatically
                       updated.</dd>
                   </dlentry>
                 <dlentry>
-                  <dt><codeph>store_to_memory</codeph> (Not Available for Web Author)</dt>
+                  <dt><codeph>store_to_memory</codeph> (Not available for Web Author)</dt>
                   <dd>Records a user preference or directive in persistent global memory so it can
                     be considered in future interactions across projects. When the new preference
                     contradicts or refines a rule that is already stored, the AI replaces that rule
@@ -70,7 +70,7 @@
                     one.</dd>
                 </dlentry>
                 <dlentry>
-                  <dt><codeph>update_memory</codeph> (Not Available for Web Author)</dt>
+                  <dt><codeph>update_memory</codeph> (Not available for Web Author)</dt>
                   <dd>Changes the rules stored in the persistent memory used for AI interactions. It
                     can forget a single rule, revise the wording of a single rule, or clear the
                     entire memory. The AI asks for confirmation before clearing the memory. This
@@ -98,8 +98,8 @@
                       the editor.</dd>
                   </dlentry>
                   <dlentry>
-                    <dt><codeph>search_project_resources</codeph> (Works with Oxygen desktop 27 or
-                      newer, Content Fusion 8.1 or newer, not Available for Web Author)</dt>
+                    <dt><codeph>search_project_resources</codeph> (Works in Oxygen desktop 27 or
+                    newer, Content Fusion 8.1 or newer, not available for Web Author)</dt>
                     <dd>Retrieves (in JSON format) a set of resources from the user's local project
                       based on the search keywords. When using <b>Oxygen XML 28</b> and newer, the
                       AI can specify the page size, current page, and whether to search for
@@ -114,18 +114,20 @@
                     </dd>
                   </dlentry>
                   <dlentry>
-                    <dt><codeph>grep_project</codeph> (Works with Oxygen desktop 28 or newer,
-                      Content Fusion 9.0 or newer, Not Available for Web Author)</dt>
+                    <dt><codeph>grep_project</codeph> (Works in Oxygen desktop 28 or newer, Content
+                    Fusion 9.0 or newer, not available for Web Author)</dt>
                     <dd>Retrieves (in JSON format) a set of precise matches found in the project for a
                       searched text. The search can be done with regular expressions enabled or by
                       setting file name and XPath filters. The maximum number of precise matches that
                       can be returned is 50, but the returned result also contains the total number of
                       project-wide matches and a counter of matches per resource, giving the AI a better
-                      overview.</dd>
+                      overview. In <i>Oxygen</i> desktop 29 or newer, it can <xref
+                        href="https://www.oxygenxml.com/doc/ug-positron-desktop/ai/background_jobs.html"
+                        format="html" scope="external">run in the background</xref>.</dd>
                   </dlentry>
                   <dlentry>
-                    <dt><codeph>list_dir</codeph> (Works with Oxygen desktop, Not Available for
-                      Content Fusion and Web Author)</dt>
+                    <dt><codeph>list_dir</codeph> (Works only in Oxygen desktop, not available for
+                    Content Fusion and Web Author)</dt>
                     <dd>Lists the contents of a folder/directory path.</dd>
                   </dlentry>
                   <dlentry>
@@ -157,42 +159,117 @@
                       open in the editor.</dd>
                   </dlentry>
                 <dlentry id="dlentry_search_chat_history">
-                  <dt><codeph>search_chat_history</codeph> (Works only in Oxygen desktop, Not
-                    Available for Web Author, Eclipse, or Content Fusion)</dt>
-                  <dd>Searches the titles and descriptions of conversations saved in the current
-                    project's chat history to find a past conversation you refer to (for example,
-                    "we discussed this before, what was the conclusion?"). A conversation matches if
-                    its title or description contains at least one search word, ignoring case and
-                    accents. Matches are ranked by the number of matching words they contain, with
-                    the most recently changed conversations listed first when the number of matching
-                    words is the same. The conversation in which the tool is called is never
-                    included. The AI receives at most 15 matches, each with its title, description,
-                    creation date, last modification date, and number of messages, along with the
-                    total number of matches. This lets it determine when a search was too broad. The
-                    tool does not search conversation messages. The AI uses the titles,
-                    descriptions, and dates to answer or asks you to reopen the conversation.
-                    Because past conversations may contain content that you did not intend to share
-                    again, the chat asks for your confirmation before running the search. You can
-                    also add the tool to the list of tools that are always allowed (see <xref
-                      href="unsafe_tool_approval_preferences.dita"/>).</dd>
+                  <dt><codeph>search_chat_history</codeph> (Works only in Oxygen desktop, not
+                    available for Web Author, Eclipse, or Content Fusion)</dt>
+                  <dd>
+                    <p>Searches conversations saved in the current project's chat history to find a
+                      past conversation you refer to (for example, "we discussed this before, what
+                      was the conclusion?"). It always searches conversation titles and
+                      descriptions. The AI can also search their message text when it finds nothing
+                      in the titles and descriptions or when you refer to something said inside a
+                      conversation. Only text displayed in the chat is searched. Tool call arguments
+                      and results are not.</p>
+                    <p>A conversation matches if it contains at least one of the searched words,
+                      regardless of case or accents. Words must match in full, so "convert" does not
+                      find "conversion". The AI searches for distinctive terms and their variants.
+                      Matches in the title or description are listed before matches in messages. The
+                      AI can search for a regular expression instead of words (for example, to find
+                      an exact phrase, identifier, or file name). A regular expression is matched
+                      against the text as written, so accents are not ignored. The AI chooses
+                      whether the match is case-sensitive.</p>
+                    <p id="p_chat_history_period">The AI can limit the search to conversations last
+                      changed within a period: at or after a start date and before an end date. It
+                      gives the dates in your time zone, with or without a time, such as
+                        <codeph>2026-11-10</codeph> or <codeph>2026-11-10 09:30</codeph>. The end
+                      date itself is excluded, so to search a whole day, the AI uses that day as the
+                      start and the next day as the end.</p>
+                    <p>The conversation in which the tool is called is never included. The AI
+                      receives at most 15 matches, each with its title, description, creation date,
+                      last modification date, and number of messages, along with the total number of
+                      matches. This lets it determine when a search was too broad. For a match found
+                      in messages, the AI also receives the number of matching messages and an
+                      excerpt of the first one, so it can tell whether the conversation is the one
+                      you mean. If a regular expression takes too long on a conversation, that
+                      conversation is searched only by its title and description. If the whole
+                      search takes more than 20 seconds, the AI receives the results found by then.
+                      In both cases, the AI is told that some conversations were not fully
+                      searched.</p>
+                    <p>Because past conversations may contain content you did not intend to share
+                      again, the chat asks for your confirmation before running the search and
+                      indicates whether messages are also searched. You can also add the tool to the
+                      list of tools that are always allowed (see <xref
+                        href="unsafe_tool_approval_preferences.dita"/>).</p>
+                  </dd>
+                </dlentry>
+                <dlentry id="dlentry_recent_chats">
+                  <dt><codeph>recent_chats</codeph> (Works only in Oxygen desktop, not available for
+                    Web Author, Eclipse, or Content Fusion)</dt>
+                  <dd>
+                    <p>Lists the most recent conversations saved in the current project's chat
+                      history, newest first, to find the one you mean when you describe when it took
+                      place (for example, "the chat from yesterday" or "what we worked on last
+                      week"). The AI lists 1 to 20 conversations, with 3 by default. Each listing
+                      includes the conversation's title, description, and dates, but not its
+                      messages. The AI also receives the number of conversations in the period. It
+                      can continue by listing conversations changed before the last one it received.
+                      The conversation in which the tool is called is never listed.</p>
+                    <p>The AI can limit the list to a period in the same way as for the <xref
+                        href="#custom_ai_action_tool_calls/dlentry_search_chat_history"
+                          ><codeph>search_chat_history</codeph> tool</xref>, with dates given in
+                      your time zone. The chat asks for your confirmation before listing the
+                      conversations. You can also add the tool to the list of tools that are always
+                      allowed (see <xref href="unsafe_tool_approval_preferences.dita"/>).</p>
+                  </dd>
+                </dlentry>
+                <dlentry id="dlentry_get_chat_item_message">
+                  <dt><codeph>get_chat_item_message</codeph> (Works only in Oxygen desktop, not
+                    available for Web Author, Eclipse, or Content Fusion)</dt>
+                  <dd>
+                    <p>Looks inside a past conversation found with the
+                        <codeph>search_chat_history</codeph> or <codeph>recent_chats</codeph> tool,
+                      for example to recall a decision, reuse a result, or see how a problem was
+                      solved. The AI first gets an overview of the conversation: its title, the
+                      number of messages of each type, and up to 100 numbered messages. The messages
+                      are provided in full when the conversation is short and as previews otherwise.
+                      It can then read a message's full text by its number, in parts if the message
+                      is long, optionally with previews of up to 50 messages after it.</p>
+                    <p>The AI can look at only one type of message: yours, its own, or tool
+                      messages. A tool message shows the tool that was called, its arguments, and
+                      its answer. Messages from an alternative branch of the conversation that you
+                      abandoned are left out. The chat asks for your confirmation before the AI
+                      reads a past conversation and shows which conversation it is. You can also add
+                      the tool to the list of tools that are always allowed (see <xref
+                        href="unsafe_tool_approval_preferences.dita"/>).</p>
+                  </dd>
+                </dlentry>
+                <dlentry id="dlentry_open_chat_history_item">
+                  <dt><codeph>open_chat_history_item</codeph> (Works only in Oxygen desktop, not
+                    available for Web Author, Eclipse, or Content Fusion)</dt>
+                  <dd>Opens a past conversation found with the <codeph>search_chat_history</codeph>
+                    or <codeph>recent_chats</codeph> tool in a read-only tab next to the chat, so
+                    that you can read it and continue it. The tool does not give the content of the
+                    conversation to the AI, so it does not ask for confirmation. The tab is not
+                    brought to the front (the tool call has an <uicontrol>Open past
+                      conversation</uicontrol> link that shows it). For details, see <xref
+                      href="chat_modes.dita#chat_modes/past_conversation_tabs"/>.</dd>
                 </dlentry>
                   <dlentry>
-                    <dt><codeph>get_schematron_components</codeph> (Not Available for Web Author or
-                      Content Fusion)</dt>
+                    <dt><codeph>get_schematron_components</codeph> (Not available for Web Author or
+                    Content Fusion)</dt>
                     <dd>Retrieves Schematron components (e.g. pattern, title, phase, diagnostics) used
                       in the provided code, defined in both the current file and any imported or
                       included stylesheets.</dd>
                   </dlentry>
                   <dlentry>
-                    <dt><codeph>get_xsd_components</codeph> (Not Available for Web Author or Content
-                      Fusion)</dt>
+                    <dt><codeph>get_xsd_components</codeph> (Not available for Web Author or Content
+                    Fusion)</dt>
                     <dd>Retrieves XML schema components (e.g. simpleType, elements, notations,
                       complexType, attributes, groups) used in the provided code, defined in both the
                       current file and any imported or included stylesheets.</dd>
                   </dlentry>
                   <dlentry>
                     <dt><codeph>get_ditamap_structure</codeph> (Works in Oxygen desktop, Content
-                      Fusion 8.1 or newer, Not Available for Web Author)</dt>
+                    Fusion 8.1 or newer, not available for Web Author)</dt>
                     <dd>Returns a hierarchical structure of the DITA map that is currently open in the
                       <uicontrol>DITA Maps Manager</uicontrol> view. This structure shows the selected
                       topic and provides context, including its parent, siblings, descendants, and
@@ -202,8 +279,8 @@
                       map.</dd>
                   </dlentry>
                   <dlentry>
-                    <dt><codeph>resolve_dita_reference</codeph> (Not Available for Web Author or
-                      Content Fusion)</dt>
+                    <dt><codeph>resolve_dita_reference</codeph> (Not available for Web Author or
+                    Content Fusion)</dt>
                     <dd>Resolves a DITA XML key reference (e.g. <codeph>&lt;ph keyref="abc"/></codeph>),
                       content key reference (e.g. <codeph>&lt;uicontrol conkeyref="abc"/></codeph>), or
                       content reference (e.g. <codeph>&lt;uicontrol conref="abc"/></codeph>). </dd>
@@ -215,8 +292,8 @@
                   </dlentry>
                   <dlentry>
                     <dt><codeph>find_possible_reusable_content</codeph> (Works only in Oxygen
-                      desktop version 29 or newer, Not Available for Web Author or Content
-                      Fusion)</dt>
+                    desktop version 29 or newer, not available for Web Author or Content
+                    Fusion)</dt>
                     <dd>Returns groups of elements with similar text content that are candidates for
                     content reuse. The AI can choose the elements to search, the project, folder, or
                     file to search (by default, the current project or, if no project is open, the
@@ -228,14 +305,14 @@
                     skipped.</dd>
                   </dlentry>
                   <dlentry>
-                    <dt><codeph>get_dita_keyrefs</codeph> (Not Available for Web Author or Content
-                      Fusion)</dt>
+                    <dt><codeph>get_dita_keyrefs</codeph> (Not available for Web Author or Content
+                    Fusion)</dt>
                     <dd>Returns a mapping between product names and corresponding DITA key
                       references in JSON format.</dd>
                   </dlentry>
                   <dlentry>
                     <dt><codeph>get_profiling_conditions</codeph> (Works only in Oxygen desktop
-                      version 29 or newer, Not Available for Web Author or Content Fusion)</dt>
+                    version 29 or newer, not available for Web Author or Content Fusion)</dt>
                     <dd>Returns (in JSON format) the profiling (conditional text) configuration for
                     a document. This includes the profiling attributes and allowed values for each
                     of them, the defined profiling condition sets, the currently applied condition
@@ -262,7 +339,7 @@
                   </dlentry>
                   <dlentry>
                     <dt><codeph>compare_documents</codeph> (Works only in Oxygen desktop version 29
-                      or newer, Not Available for Web Author or Content Fusion)</dt>
+                    or newer, not available for Web Author or Content Fusion)</dt>
                     <dd>Returns the differences between two documents in unified diff format.
                     Without parameters, it reports the comparison currently open in the editing
                     area, including unsaved modifications. Otherwise, it compares two specified
@@ -283,7 +360,9 @@
                 <dlentry>
                   <dt><codeph>validate_and_check_for_completeness</codeph></dt>
                   <dd>Invokes a validate and check for completeness check with settings provided by
-                    the LLM on a DITA map or DITA-OT project file.</dd>
+                    the LLM on a DITA map or DITA-OT project file. In <i>Oxygen</i> desktop, it can
+                      <xref href="https://www.oxygenxml.com/doc/ug-positron-desktop/ai/background_jobs.html"
+                        format="html" scope="external">run in the background</xref>.</dd>
                 </dlentry>
                   <dlentry>
                     <dt><codeph>validate_content</codeph></dt>
@@ -295,33 +374,106 @@
                       format.</dd>
                   </dlentry>
                 <dlentry id="dlentry_c2c_t42_lkc">
-                  <dt><codeph>validate_with_schematron</codeph> (Works with Oxygen version 29 or
+                  <dt><codeph>validate_with_schematron</codeph> (Works in Oxygen version 29 or
                     newer)</dt>
                   <dd>Generates rules from user-provided requirements and uses them to validate
                     documents.</dd>
                 </dlentry>
+                <dlentry id="dlentry_spell_check">
+                  <dt><codeph>spell_check</codeph> (Works in Oxygen desktop 29.1 or newer, not
+                    available for Web Author or Content Fusion)</dt>
+                  <dd>Spell checks a document using the <i>Oxygen</i> spell checker with your
+                    dictionaries, learned words, and spell check options. By default, it checks the
+                    current document, including its unsaved changes. It returns only the problems,
+                    grouped by word, with the number of occurrences, suggestions, and the first
+                    locations.</dd>
+                </dlentry>
+                <dlentry id="dlentry_spell_check_in_files">
+                  <dt><codeph>spell_check_in_files</codeph> (Works in Oxygen desktop 29.1 or newer,
+                    not available for Web Author or Content Fusion)</dt>
+                  <dd>Spell checks the current project's files, or the files in some of its folders,
+                    as saved on disk, using the same spell checker and settings as the
+                      <codeph>spell_check</codeph> tool. The check can be limited to files whose
+                    names match one or more wildcard patterns (for example,
+                      <codeph>*.dita,*.md</codeph>). Patterns prefixed with <codeph>!</codeph>
+                    exclude matching files. Problems are grouped by word across all files, with the
+                    number of occurrences, suggestions, and some locations. The files with the most
+                    problems are also listed. Files outside the AI project sandbox, excluded by
+                      <filepath>.ai-ignore</filepath>, or larger than 10 MB are not checked. The
+                    check can <xref
+                      href="https://www.oxygenxml.com/doc/ug-positron-desktop/ai/background_jobs.html"
+                      format="html" scope="external">run in the background</xref>.</dd>
+                </dlentry>
                   <dlentry>
-                    <dt><codeph>get_xml_refactoring_operations</codeph> (Works with Oxygen version
-                      28 or newer, not Available for Web Author or Content Fusion)</dt>
+                    <dt><codeph>get_xml_refactoring_operations</codeph> (Works in Oxygen version 28
+                    or newer, not available for Web Author or Content Fusion)</dt>
                     <dd>Provides the AI with a list of all XML refactoring operations (ID, name,
                       description) defined in the application.</dd>
                   </dlentry>
                   <dlentry>
-                    <dt><codeph>get_xml_refactoring_operation_params</codeph> (Works with Oxygen
-                      version 28 or newer, not Available for Web Author or Content Fusion)</dt>
+                    <dt><codeph>get_xml_refactoring_operation_params</codeph> (Works in Oxygen
+                    version 28 or newer, not available for Web Author or Content Fusion)</dt>
                     <dd>Provides the required parameters list for a specific XML operation ID.</dd>
                   </dlentry>
                   <dlentry>
-                    <dt><codeph>refactor_xml</codeph> (Works with Oxygen version 28 or newer, not
-                      Available for Web Author or Content Fusion)</dt>
+                    <dt><codeph>refactor_xml</codeph> (Works in Oxygen version 28 or newer, not
+                    available for Web Author or Content Fusion)</dt>
                     <dd>Invokes a specific XML refactoring operation on a specific XML content with
                       specific AI provided parameters.</dd>
                   </dlentry>
                   <dlentry>
-                    <dt><codeph>refactor_xml_with_xslt</codeph> (Works with Oxygen version 28 or
-                      newer, not Available for Web Author or Content Fusion)</dt>
+                    <dt><codeph>refactor_xml_with_xslt</codeph> (Works in Oxygen version 28 or
+                    newer, not available for Web Author or Content Fusion)</dt>
                     <dd>Uses an XSLT stylesheet provided by the AI to process and modify the XML
                       content.</dd>
+                  </dlentry>
+                  <dlentry id="dlentry_refactor_xml_files_with_xslt">
+                    <dt><codeph>refactor_xml_files_with_xslt</codeph> (Works in Oxygen desktop 29.1
+                    or newer, not available for Web Author or Content Fusion)</dt>
+                    <dd>
+                      <p>Applies an XSLT stylesheet provided by the AI to all the XML files in the
+                      current project, or in some of its folders and their subfolders, and saves the
+                      files that the stylesheet changes. It is the counterpart of the
+                        <codeph>refactor_xml_with_xslt</codeph> tool for making the same change in
+                      multiple files in a single call. The refactoring can be limited to files whose
+                      names match one or more wildcard patterns (for example,
+                        <codeph>*.dita,*.ditamap</codeph>). Patterns prefixed with
+                        <codeph>!</codeph> exclude matching files. The files are processed with the
+                      same support as the <xref
+                        href="https://www.oxygenxml.com/doc/ug-editor/topics/refactoring-xml-documents.html"
+                        format="html" scope="external">XML Refactoring</xref> tool, so the encoding
+                      and line endings of each file are preserved, and files that the stylesheet
+                      does not change are not saved.</p>
+                      <p>The following rules apply:</p>
+                      <ul id="ul_refactor_xml_files_with_xslt">
+                        <li>You are always asked to confirm the call. The confirmation message shows
+                          the file name pattern and the folders (or the whole project) to
+                          process.</li>
+                        <li>Only project files with an XML content type are processed. Files outside
+                        the AI project sandbox, excluded by <filepath>.ai-ignore</filepath>, or
+                        hidden by the project filters are skipped.</li>
+                        <li>The stylesheet is compiled before any file is processed. If the
+                        stylesheet has errors, they are reported to the AI with their line numbers
+                        and no file is changed.</li>
+                        <li>The stylesheet can create new files with
+                          <codeph>xsl:result-document</codeph>. A relative <codeph>href</codeph> is
+                        resolved relative to the processed file. Created files must be new files
+                        inside the processed folders, must not be hidden by the project filters,
+                        must not overwrite a processed file, and each must be written while
+                        processing a single file. Otherwise, no file is changed or created.</li>
+                        <li>Unsaved changes in editors open on the processed files are saved first,
+                        and the editors are reloaded after the refactoring.</li>
+                        <li>The refactoring can <xref
+                          href="https://www.oxygenxml.com/doc/ug-positron-desktop/ai/background_jobs.html"
+                          format="html" scope="external">run in the background</xref>. A file
+                        changed on disk or in an editor while the tool runs is not saved, so your
+                        change is not lost, and it is reported to the AI so that it can process that
+                        file again. If the tool is stopped, no file is changed.</li>
+                      </ul>
+                      <p>The AI receives a report with the number of processed, modified, created,
+                        unchanged, and failed files, the paths of the modified and created files,
+                        and the problems found.</p>
+                    </dd>
                   </dlentry>
                 </dl>
               </p>
@@ -338,7 +490,9 @@
                   <dd>Runs a specified transformation scenario (or the scenario associated with the
                     current editor if the name is not specified). It returns a report that contains
                     the status of the transformation, the tabs produced in the Results view, and the
-                    locations of the output files written to disk.</dd>
+                    locations of the output files written to disk. It can <xref
+                      href="https://www.oxygenxml.com/doc/ug-positron-desktop/ai/background_jobs.html"
+                        format="html" scope="external">run in the background</xref>.</dd>
                 </dlentry>
                 <dlentry id="dlentry_wss_cwg_hkc">
                   <dt><codeph>list_transformation_scenarios</codeph> (Works only in Oxygen
@@ -380,7 +534,10 @@
                     <dt><codeph>invoke_ai_agent</codeph></dt>
                     <dd>Invokes an AI agent by passing the agent ID and instructions. You can
                       retrieve the available agent IDs by using the
-                        <codeph>retrieve_ai_agents</codeph> tool. </dd>
+                        <codeph>retrieve_ai_agents</codeph> tool. In <i>Oxygen</i> desktop, it can
+                        <xref href="https://www.oxygenxml.com/doc/ug-positron-desktop/ai/background_jobs.html#background_jobs__subagents_in_background"
+          format="html" scope="external"
+                        >run in the background</xref>.</dd>
                   </dlentry>
                 </dl>
               </p>
@@ -409,7 +566,23 @@
                     <dt><codeph>run_command_line</codeph> (Works only in Oxygen desktop).</dt>
                     <dd>Starts a command process on behalf of the user. The tool needs explicit user
                     approval when it is invoked. The LLM can pass both the command line and extra
-                    environmental variables using this tool.</dd>
+                    environmental variables using this tool. It can <xref
+                      href="https://www.oxygenxml.com/doc/ug-positron-desktop/ai/background_jobs.html"
+                        format="html" scope="external">run in the background</xref>, for example for a
+                    server, a watcher, or a build.</dd>
+                  </dlentry>
+                  <dlentry id="dlentry_get_job_output">
+                    <dt><codeph>get_job_output</codeph> (Works only in Oxygen desktop)</dt>
+                    <dd>Reads a <xref
+                        href="https://www.oxygenxml.com/doc/ug-positron-desktop/ai/background_jobs.html"
+                        format="html" scope="external">background job</xref>, such as a command that
+                      runs in the background: its state, its output since the last read, or its
+                      result once it ended.</dd>
+                  </dlentry>
+                  <dlentry id="dlentry_stop_job">
+                    <dt><codeph>stop_job</codeph> (Works only in Oxygen desktop)</dt>
+                    <dd>Stops a <xref href="https://www.oxygenxml.com/doc/ug-positron-desktop/ai/background_jobs.html"
+                        format="html" scope="external">background job</xref>.</dd>
                   </dlentry>
                 </dl>
               </p>
@@ -467,6 +640,23 @@
                     <dt>term_check_current_document</dt>
                     <dd>Checks the currently open document's content to identify terminology
                       issues.</dd>
+                  </dlentry>
+                  <dlentry id="dlentry_term_check_folder">
+                    <dt>term_check_folder (requires version 4.4.0 or later of the add-on)</dt>
+                    <dd>Checks all the XML files in a folder and its subfolders to identify
+                      terminology issues. The folder can be specified by its absolute path, its URL,
+                      or its path relative to the project root directory. The check can be limited
+                      to the files whose names match one or more wildcard patterns (for example,
+                        <codeph>*.dita,*.ditamap</codeph>), and patterns prefixed with
+                        <codeph>!</codeph> exclude the files they match. Files that are hidden,
+                      outside the AI project sandbox, or excluded by <filepath>.ai-ignore</filepath>
+                      are skipped. The tool returns the number of checked files, the files with
+                      problems, details for up to 100 problems, and the files that could not be
+                      checked (for example, because they are not well-formed). In <i>Oxygen 29.0</i>
+                      or newer, the check can <xref
+                        href="https://www.oxygenxml.com/doc/ug-positron-desktop/ai/background_jobs.html"
+                        format="html" scope="external">run in the background</xref>, showing its
+                      progress, and can be stopped.</dd>
                   </dlentry>
                 </dl>
               </p>

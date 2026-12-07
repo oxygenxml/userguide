@@ -107,12 +107,66 @@
               configuration again, since the server URL changes.</p>
           </dd>
         </dlentry>
+        <dlentry id="offer_mcp_server_tools">
+          <dt>Include tools of MCP servers configured in AI Positron</dt>
+          <dd>
+            <p>If selected, AI assistants connected through the HTTP MCP server can also discover
+              and call tools provided by MCP servers configured in the <xref
+                href="model_context_protocol_preferences.dita">Model Context Protocol (MCP)
+                Preferences</xref> page. By default, this option is not selected, so an AI assistant
+              that connects to the server gets only the MCP servers in its own configuration, not
+              those configured in <b>AI Positron</b>, which may require authentication or have
+              access to your data.</p>
+            <p>A change to this option applies to a running server as soon as it is saved (see <xref
+                href="#oxygen_mcp_server_preferences/provided_tools" type="dlentry">Provided
+                Tools</xref>). Connected AI assistants are notified that the list of tools has
+              changed without requiring a server restart. Calls to tools that are no longer offered
+              are refused.</p>
+          </dd>
+        </dlentry>
+        <dlentry id="provided_tools">
+          <dt>Provided Tools</dt>
+          <dd>
+            <p>A section that lists the tools the server can offer to the AI assistants connected
+              to it, grouped by category, with a check box for each category and for each tool. The
+              tools of each MCP server configured in <b>AI Positron</b> form a category named after
+              the server.</p>
+            <ul>
+              <li>Deselect a tool to keep it from the AI assistants.</li>
+              <li>Deselect a category to leave out all its tools, including the tools that are added
+                to the category later (for example, new tools of a plugin or of an MCP server). The
+                tools of a deselected category are displayed deselected and disabled. Select the
+                category again to offer all its listed tools again, including those that you
+                deselected one by one.</li>
+              <li>A category remains selected even if you deselect all its tools one by one, because
+                the tools that are added to it later are still offered. To leave out a category as a
+                whole, deselect the category itself.</li>
+              <li>The tools of the MCP servers configured in <b>AI Positron</b> are listed only
+                while the <xref href="#oxygen_mcp_server_preferences/offer_mcp_server_tools"
+                  type="dlentry">Include tools of MCP servers configured in AI Positron</xref>
+                option is selected. The choices that you made for them are kept while they are not
+                listed. When the option is selected, an MCP server's tools that are not listed when
+                you make your choices (for example, one that you add or that connects later) are
+                offered until you deselect them.</li>
+              <li>The choices for tools that are not listed at the moment (such as tools for an MCP
+                server that is not connected) are preserved.</li>
+            </ul>
+            <p>The choices are saved when you click <uicontrol>OK</uicontrol> or
+                <uicontrol>Apply</uicontrol>, and also when you click <uicontrol>Start</uicontrol>,
+              in which case they stay saved even if you then cancel the dialog box. If the server is
+              running, the connected AI assistants are notified immediately that the list of tools
+              changed, and a call to a tool that is no longer offered is refused.</p>
+          </dd>
+        </dlentry>
         <dlentry>
           <dt>Restore Defaults</dt>
           <dd>
             <p>Stops the server if it is running, resets the port to its default value, deselects
               the <uicontrol>Remember the server state (running or stopped) and restore it at
-                application start</uicontrol> option, and generates a new authentication token. AI
+                application start</uicontrol> and <uicontrol>Include tools of MCP servers configured in
+                AI Positron</uicontrol> options, selects all the tools and categories in the
+                <uicontrol>Provided Tools</uicontrol> section, and generates a new authentication
+              token. AI
               assistants that were configured with the previous token are rejected (with an HTTP <codeph>401 Unauthorized</codeph> error)
               until you click <uicontrol>Copy MCP Configuration</uicontrol> and paste the new
               configuration into each of them. Use this button to revoke the access of all the AI
@@ -129,10 +183,14 @@
         use or no safe use for an AI assistant connected through the HTTP MCP server:<ul>
           <li><codeph>run_command_line</codeph> - The AI assistant runs commands through its own
             tools, with its own restrictions.</li>
-          <li><codeph>search_chat_history</codeph> - Past <b>AI Positron</b> conversations can
+          <li><codeph>search_chat_history</codeph>, <codeph>recent_chats</codeph>, and
+              <codeph>get_chat_item_message</codeph> - Past <b>AI Positron</b> conversations can
             contain content that you did not intend to share again. <b>AI Positron</b> asks for your
-            approval before this tool runs in its chat, but there is no such approval process for a
+            approval before these tools run in its chat, but there is no such approval process for a
             call made through the HTTP MCP server.</li>
+          <li><codeph>open_chat_history_item</codeph> - The tool opens a past conversation in a tab
+            of the <b>AI Positron</b> chat, which a call made through the HTTP MCP server does not
+            have.</li>
           <li><codeph>ask_user</codeph> - The tool asks its questions in the <b>AI Positron</b>
             chat. The AI assistant asks you through its own interface instead.</li>
           <li><codeph>store_to_memory</codeph> and <codeph>update_memory</codeph> - The tools manage
@@ -147,7 +205,13 @@
         third-party AI assistant, so configure its own tool permission settings accordingly.</note>
       <p>AI Tools contributed by the main <ph keyref="product"/> application and other installed
         plugins which are loaded by the <b>AI Positron</b> add-on also become available through the
-        started HTTP MCP server.</p>
+        started HTTP MCP server. The tools of the MCP servers configured in <b>AI Positron</b> are
+        available only if the <xref href="#oxygen_mcp_server_preferences/offer_mcp_server_tools"
+          type="dlentry">Include tools of MCP servers configured in AI Positron</xref>
+        option is selected. You can leave out any of the tools offered by the server, including
+        the specific tools listed below, in the <xref
+          href="#oxygen_mcp_server_preferences/provided_tools" type="dlentry">Provided Tools</xref>
+        section.</p>
       <p>In addition the following specific tools are available through the HTTP MCP server:<dl>
           <dlentry>
             <dt><codeph>get_oxygen_xml_application_context</codeph></dt>

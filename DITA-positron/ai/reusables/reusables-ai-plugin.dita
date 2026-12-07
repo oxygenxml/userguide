@@ -196,10 +196,21 @@
         </dlentry>
         <dlentry id="dlentry_xym_225_y1c">
           <dt>Reasoning effort</dt>
-          <dd>The default reasoning effort level to use when executing actions/chat requests (e.g.
-              <codeph>low</codeph>, <codeph>medium</codeph>, <codeph>high</codeph>). Individual
+          <dd>The default reasoning effort level to use when executing actions or chat requests
+            (e.g. <codeph>low</codeph>, <codeph>medium</codeph>, <codeph>high</codeph>). Individual
             actions may override this default value. Leave it empty to use the deployment's built-in
             default value.</dd>
+        </dlentry>
+        <dlentry id="reusables-reasoning-effort-bedrock">
+          <dt>Reasoning effort</dt>
+          <dd>
+            <p>The default reasoning effort level to use when executing actions/chat requests
+                (<codeph>low</codeph>, <codeph>medium</codeph>, <codeph>high</codeph>,
+                <codeph>xhigh</codeph>, or <codeph>max</codeph>). Lower levels give faster and
+              cheaper answers, which is often enough for simple documentation tasks. Individual
+              actions may override this default value. Leave it empty to use the model's built-in
+              default value.</p>
+          </dd>
         </dlentry>
         <dlentry id="dlentry_wym_225_y1c">
           <dt>API key</dt>
@@ -265,6 +276,22 @@
         </dlentry>
       </dl>
     </p>
+    <!--AWS Bedrock models table-->
+    <p id="reusables-models-bedrock">For <b>AWS Bedrock</b>, the table is empty by default, since
+      the available models depend on the AWS account and region. Add the models with the
+        <uicontrol>Add</uicontrol> button, using their Bedrock model ID or inference profile ID (for
+      example, <codeph>global.anthropic.claude-sonnet-5-5</codeph> or
+        <codeph>global.openai.gpt-6.1-terra</codeph>). The <uicontrol>Reasoning</uicontrol> level of
+      a model sets its reasoning effort (lower levels give faster and cheaper answers). The
+        <uicontrol>Max output tokens</uicontrol> of a model is used as the output limit of the
+      requests that do not set their own.</p>
+    <!--AWS Bedrock output tokens-->
+    <note id="reusables-bedrock-output-tokens">For the Claude 4 and newer models, AI Positron asks
+      for the maximum output length that the model supports (for example, 128,000 tokens for Claude
+      Sonnet 4.6 and newer), so that long answers are not cut at the 4,096 tokens that AWS Bedrock
+      allows by default. A limit set by the action (<codeph>max-tokens</codeph>) or by the
+        <codeph>oxygen.positron.plugin.default.max.tokens</codeph> option takes priority. For the
+      other models, the default limit of AWS Bedrock applies.</note>
     <!--MS Azure User based authentication-->
     <p id="Azure-Auth-p-1"><b><u>Identity-based Authentication for MS Azure AI Connector</u></b></p>
     <p id="Azure-Auth-p-2">The MS Azure AI connector supports the following identity-based
@@ -1243,9 +1270,9 @@ Output:
           format="html" scope="external">processing instructions</xref> in XML documents. When
         processing content from XML documents opened in the <uicontrol>Author</uicontrol> visual
         editor mode, the AI engine receives the XML content with the change tracking and comment
-        processing instructions present inside of it. However, all changes made by the AI engine to
-        the processed XML content are previewed and inserted with change tracking turned <b>off</b>
-        in the document.</p>
+        processing instructions present inside of it. However, the AI responses that you insert in
+        the document (for example, from the preview of an AI action or from the chat), are inserted
+        with change tracking turned <b>off</b>.</p>
     </section>
     <section id="section_security">
       <title>Security</title>

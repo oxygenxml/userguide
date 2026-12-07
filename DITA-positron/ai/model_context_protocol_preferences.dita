@@ -72,8 +72,20 @@
           </dlentry>
           <dlentry id="dlentry_sbr_skb_2gc">
             <dt>Connection timeout (seconds)</dt>
-            <dd>The configured timeout for attempts to connect to each server or retrieve content
-              from it.</dd>
+            <dd>How long to wait for each server to connect, and for its quick requests (such as
+            listing its tools, prompts, or resources, or reading a resource).</dd>
+          </dlentry>
+          <dlentry id="dlentry_tool_call_timeout">
+            <dt>Move tool calls to the background after (seconds)</dt>
+            <dd>How long the chat turn waits for an MCP tool call (15 seconds by default, one hour
+            at most). A call that is still running after the specified time moves <xref
+              href="background_jobs.dita">to the background</xref> as a job, and the conversation
+            continues. The call may then take up to one hour. When the maximum number jobs that may
+            run at a time are already running, the chat turn continues waiting for the call instead.
+            If a call cannot move to the background (such as a call made by a sub-agent or through
+            the <i>Oxygen</i> MCP server), it is abandoned and the AI is notified. The server is not
+            notified, so it may still complete the call. Changes apply to subsequent tool calls,
+            without reloading the servers.</dd>
           </dlentry>
           <dlentry id="dlentry_k5t_rnw_ngc">
             <dt>Allow running local MCP servers</dt>
@@ -105,8 +117,12 @@
               grouped in the following tabs:<ul>
                 <li id="li_connection_status_servers_mcp"><uicontrol>Servers</uicontrol> - Lists
                   each configured server and its current connection state. For servers that are
-                  skipped or not connected, a tooltip shows the reason. The last column shows
-                    <uicontrol>Sign in</uicontrol>/<uicontrol>Sign out</uicontrol> buttons for the
+                  skipped or not connected, the state includes the reason, and a tooltip displays
+                  the full reason on multiple lines if it is long. For a server that uses OAuth
+                  authentication, the reason explains why the connection or sign-in failed (for
+                  example, the server's OAuth metadata could not be read, or a client ID must be
+                  configured), or that the sign-in was cancelled. The last column shows
+                    <uicontrol>Sign in</uicontrol>/<uicontrol>Sign out</uicontrol> buttons for
                   servers that use OAuth authentication.</li>
                 <li id="li_connection_status_logging_mcp"><uicontrol>Logging</uicontrol> - Shows the
                   connection log for the configured MCP servers.</li>
@@ -174,12 +190,38 @@
   }
 }</codeblock></li>
               </ul>
-              <note>For HTTP MCP servers that use OAuth, the optional <codeph>oauth</codeph> object
-                can include properties such as <codeph>authorize_url</codeph>,
-                  <codeph>token_url</codeph>, <codeph>client_id</codeph>,
-                  <codeph>client_secret</codeph>, <codeph>scopes</codeph>,
-                  <codeph>redirect_uri</codeph>,  <codeph>additional_authorize_params</codeph>, and
-                  <codeph>resource</codeph>.</note>
+              <note>
+                <p>For HTTP MCP servers that use OAuth, the optional <codeph>oauth</codeph> object
+                  can include properties such as <codeph>authorize_url</codeph>,
+                    <codeph>token_url</codeph>, <codeph>client_id</codeph>,
+                    <codeph>client_secret</codeph>, <codeph>scopes</codeph>,
+                    <codeph>redirect_uri</codeph>, <codeph>additional_authorize_params</codeph>,
+                    <codeph>resource</codeph>, and <codeph>token_endpoint_auth_method</codeph>.</p>
+                <p>The <codeph>token_endpoint_auth_method</codeph> property specifies how the client
+                  credentials are sent to the authorization server when an access token is
+                  requested: <codeph>client_secret_post</codeph> (in the request body),
+                    <codeph>client_secret_basic</codeph> (in an HTTP Basic authorization header), or
+                    <codeph>none</codeph> (only the client ID is sent). The property applies only
+                  when a <codeph>client_secret</codeph> is used. When it is not set, the method
+                  reported by the authorization server, during client registration or in its
+                  metadata, is used. If the server does not report one, for example when you specify
+                  the <codeph>authorize_url</codeph> and <codeph>token_url</codeph> yourself,
+                    <codeph>client_secret_post</codeph> is used. Set it if signing in fails with an
+                  error about how the client is authenticated, such as
+                    <codeph>invalid_client</codeph>.</p>
+                <p id="p_mcp_oauth_own_client">Some services do not let <uicontrol>AI
+                    Positron</uicontrol> register an OAuth client automatically (for example,
+                  GitHub). For such a server,
+                  create an OAuth application on the service side and set its
+                    <codeph>client_id</codeph> and <codeph>client_secret</codeph> in the
+                    <codeph>oauth</codeph> object. The authorization endpoints, scopes, and resource
+                  are still discovered from the MCP server. When creating the application, register
+                    <codeph>http://127.0.0.1:8722/oauth/callback</codeph> as its redirect (callback)
+                  URL, which is the address used when <codeph>redirect_uri</codeph> is not set.
+                  Without a client ID, the server is not connected and the
+                    <uicontrol>Servers</uicontrol> tab shows that a client ID must be
+                  configured.</p>
+              </note>
             </dd>
           </dlentry>
         </dl>
