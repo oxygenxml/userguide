@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="cf-git-submodules">
+  <title>Working with Git Submodules</title>
+  <shortdesc>An overview of how <ph keyref="product"/> handles Git submodules, how their content is
+    resolved, which credentials are needed to fetch it, and where submodule content is
+    read-only.</shortdesc>
+  <prolog>
+    <metadata>
+      <keywords>
+        <indexterm>Git submodules</indexterm>
+        <indexterm>submodules</indexterm>
+        <indexterm>shared content</indexterm>
+        <indexterm>submodule credentials</indexterm>
+      </keywords>
+    </metadata>
+  </prolog>
+  <body>
+    <p>A Git submodule lets a project include content stored in another Git repository, such as
+      topics or images shared across multiple projects. <ph keyref="product"/> resolves the
+      submodules declared in a project's <filepath>.gitmodules</filepath> file and displays their
+      content as read-only folders within the project.</p>
+    <section id="section_how_resolved">
+      <title>How Submodules Are Resolved</title>
+      <p>Submodules are resolved by retrieving content from the commit pinned by the project, using
+        the credentials stored in the project for the submodule's repository URL.</p>
+      <note type="important" id="note_sm_credentials">The credentials for the project's own
+        repository are <b>not</b> used to fetch submodules. A submodule from a private repository is
+        unavailable until the project owner adds credentials for it. See <xref
+          href="cf-git-submodules-credentials.dita"/>.</note>
+    </section>
+    <section id="section_sm_where">
+      <title>Where Submodule Content Appears</title>
+      <ul id="ul_sm_where">
+        <li><b>Workspace and files tree</b> - Submodule folders and the files they contain are
+          read-only and are marked with a <uicontrol>Submodule</uicontrol> badge. To change them,
+          edit the repository that provides the submodule. See <xref
+            href="cf-projects-workspace_files_view.dita#cf-projects-workspace_files_view/section_imv_m1w_mlc"
+          />.</li>
+        <li><b>Review tasks</b> - Files from a submodule can be included in a review task as
+          read-only content and can be opened through links from the task files. Reviewers cannot
+          edit them. A review task that contains only selected files (when <uicontrol>Include all
+            project files as context</uicontrol> is not selected) cannot include files from a
+          submodule.</li>
+        <li><b>Search</b> - Files from fetched submodules are included in the project's search
+          index. A submodule that was unavailable when the index was built is indexed once it is
+          fetched.</li>
+        <li><b>Publishing</b> - By default, publications and validation use the commit pinned by the
+          project, which is what you see in the application. An administrator can configure the
+          publishing service to use the latest content of the submodule's branch instead by setting
+            <codeph>cf.publishing.submodules.branch.tips=true</codeph>. Validation always uses the
+          pinned commit. The publishing service accesses submodules using the credentials saved for
+          the project.</li>
+        <li><b>Merging and integrating changes</b> - When a merge, pull, or review task integration
+          changes a submodule, see <xref href="cf-projects-workspace-complex-changes.dita"/>.</li>
+      </ul>
+    </section>
+    <section id="section_sm_limits">
+      <title>What Is Not Supported Yet</title>
+      <ul id="ul_sm_limits">
+        <li>You cannot add or remove a submodule, or update it to a newer commit, from <ph
+            keyref="product"/>. Make these changes using a Git client in your project's
+          repository.</li>
+        <li>The pinned commit is not updated automatically when the submodule's repository
+          changes.</li>
+        <li>Repositories hosted internally by <ph keyref="product"/> cannot be used as the URL of a
+          submodule.</li>
+      </ul>
+    </section>
+    <section id="section_rt_resources">
+      <title>Resources</title>
+      <p id="p_kq4_fpr_4lc">For more information about working with Git submodules in Content
+        Fusion, see the following video:</p>
+      <p id="p_lq4_fpr_4lc"><object width="450" height="250"
+          data="https://www.youtube.com/embed/232A-AbNhsk" outputclass="iframe">
+          <param name="allowfullscreen" value="true"/>
+        </object></p>
+    </section>
+  </body>
+</topic>

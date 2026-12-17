@@ -4,9 +4,16 @@
   <title>Publishing Content to Amazon S3</title>
   <shortdesc>How to configure an Amazon S3 connector and use it to publish deliverable output to an
     S3 bucket.</shortdesc>
+  <prolog>
+    <metadata>
+      <keywords>
+        <indexterm>Amazon S3 connector</indexterm>
+        <indexterm>Amazon S3 publishing connector</indexterm>
+      </keywords>
+    </metadata>
+  </prolog>
   <body>
-    <p>The Amazon S3 connector facilitates publishing deliverable build outputs to the designated
-      bucket. </p>
+    <p>The Amazon S3 connector publishes deliverable build output to the designated bucket.</p>
     <section id="section_krc_5pl_2bc">
       <title>Requirements</title>
       <p>To publish content to an Amazon S3 bucket, you must have the following:</p>
@@ -24,7 +31,7 @@
           scope="external">AWS Documentation</xref>.</p>
     </section>
     <section id="section_wzb_hql_2bc">
-      <title>Define the Connector</title>
+      <title>Defining the Connector</title>
       <p>To configure an Amazon S3 connector, the following fields must be provided:<dl
           id="dl_uc3_4vy_dbc">
           <dlentry>
@@ -63,38 +70,36 @@
             previously defined.</li>
           <li>Specify the <filepath>Destination Folder</filepath> where the build output will be
             published. Ensure that the designated folder already exists within the Amazon S3
-              Bucket.<note id="note_zch_2sl_2bc">The output will be published as a zip archive in
-              this folder. </note></li>
+            Bucket.</li>
           <li>If you want to upload the build in ZIP format, select the <uicontrol>Upload the
               deliverable's build output in ZIP format</uicontrol> option. By default, it uploads
             all the build files into the destination folder.</li>
           <li>Click <uicontrol>Save</uicontrol> at the bottom of the configuration page.</li>
-          <li>Begin the Deliverable build process. Upon completion, the build output will be
-            published to the configured Amazon S3 bucket as a zip archive within the folder you
-            specified as the destination folder.</li>
+          <li>Start the deliverable build process. When it completes, the build output is published
+            to the destination folder in the configured Amazon S3 bucket.</li>
         </ol></p>
     </section>
     <section id="section_krd_3sl_2bc">
       <title>(Optional) Lambda Function to Unzip Content</title>
-      <p>The Amazon S3 connector will publish the deliverable output as a zip file to the
-        destination folder specified when configuring the deliverable. To extract the file, one
-        approach is to <xref
+      <p>If you select the ZIP format, the Amazon S3 connector publishes the deliverable output as a
+        ZIP file to the destination folder specified when configuring the deliverable. To extract
+        the file, one approach is to <xref
           href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/transforming-objects.html"
           format="html" scope="external">configure a Lambda Function on AWS</xref> to unzip the
         archive within your designated <filepath>Documentation Folder</filepath>.<note
           id="note_a2b_xvy_dbc">The <filepath>Documentation Folder</filepath> should be the folder
           that is publicly accessible to users.</note></p>
-      <p><b><u>Prerequisite:</u></b></p>
+      <p><b>Prerequisite:</b></p>
       <p id="p_mps_nhg_p1c">You must have an Amazon role that has <i>S3 Full Access</i> and the <i>AWS
         Lambda Basic Execution Role</i> policies.</p>
       <p id="p_bmx_4kg_p1c">
         <image href="../img/role_policies.png"/></p>
-      <p id="p_twb_53g_p1c"><b><u>Procedure:</u></b></p>
+      <p id="p_twb_53g_p1c"><b>Procedure:</b></p>
       <p>
         <ol id="ol_a2d_3bg_41c">
-          <li>Go to the AWS Lambda and create a new function.<note id="note_c4z_lbg_41c">Your
-            Lambda function and the bucket where the documentation is stored should be
-            in the same region.</note></li>
+          <li>Go to AWS Lambda and create a new function.<note id="note_c4z_lbg_41c">Your Lambda
+              function and the bucket where the documentation is stored should be in the same
+              region.</note></li>
           <li>
             <p id="p_c13_mkg_p1c">Give your function a name, select the latest version of Python
               runtime, and your already created role.</p>
@@ -146,20 +151,20 @@ def lambda_handler(event, context):
     print(f"An error occurred {error=}")</codeblock><note id="note_rpt_ydg_41c">If you
               want to specify a custom target path, then modify the <b>TARGET_PATH</b> variable. For
               example, if you want to unzip the archive into the <b>Documentation</b> folder, then
-              set the variable to: <codeph>TARGET_PATH = "Documentation/</codeph>.</note></li>
+              set the variable to: <codeph>TARGET_PATH = "Documentation/"</codeph>.</note></li>
           <li>Click the <b>Deploy</b> button to save your changes.</li>
           <li><p>Go to the <uicontrol>Configuration</uicontrol> tab of the Lambda function.</p>
             <p id="p_jn2_zjg_p1c"><image href="../img/configuration_tab.png" id="image_ctq_m2g_41c"/></p></li>
           <li id="li_bdl_1kg_p1c">Click the <b>Edit</b> button of the <b>General
             Configuration</b>.</li>
-          <li>Set the timeout to 15 minutes 0 seconds.<note id="note_amd_p2g_41c">If you do
-            not do that, your Lambda function may get timed out and the zip will not be
-            unzipped/deleted.</note></li>
-          <li>Set the <b>Memory</b> to somewhere between 1000-5000 MB.</li>
-          <li>Set the <b>Ephemeral storage</b> to somewhere between 1000-5000 MB.<note
-            id="note_dbx_cqq_3bc">If your output's size is bigger than allocated Memory and
-            Ephemeral storage the lambda function may fail to execute.</note></li>
-          <li>Click <b>Save</b> button.</li>
+          <li>Set the timeout to 15 minutes 0 seconds.<note id="note_amd_p2g_41c">If you skip this
+              step, the Lambda function may time out and the ZIP file will not be unzipped or
+              deleted.</note></li>
+          <li>Set <b>Memory</b> to a value between 1000 and 5000 MB.</li>
+          <li>Set <b>Ephemeral storage</b> to a value between 1000 and 5000 MB.<note
+              id="note_dbx_cqq_3bc">If the output size exceeds the allocated Memory or Ephemeral
+              storage, the Lambda function may fail to execute.</note></li>
+          <li>Click <b>Save</b>.</li>
           <li>
             <p id="p_q2f_qkg_p1c">In the <b>Function overview</b> section, click the <b>Add
               Trigger</b> button.</p>
@@ -176,17 +181,17 @@ def lambda_handler(event, context):
           <li>Click <b>Add</b>.</li>
         </ol>
       </p>
-      <p><b>Result:</b> The AWS Lambda Function should trigger every time a <b>.zip</b> file is
-        uploaded, and it will unzip it and replace the files in the target directory.</p>
+      <p><b>Result:</b> The AWS Lambda function triggers every time a <b>.zip</b> file is uploaded.
+        It unzips the archive and replaces the files in the target directory.</p>
     </section>
     <section id="section_jwq_511_fbc">
       <title>(Optional) Lifecycle Rule to Delete Incomplete Uploads</title>
-      <p>The Amazon S3 connector will use multi-part uploads for larger files to optimize
-        performance. If the upload is interrupted before completion, uploaded parts may remain
-        stored inside your Amazon S3 bucket. It is recommended to <xref
+      <p>The Amazon S3 connector uses multi-part uploads for larger files to optimize performance.
+        If an upload is interrupted before completion, the uploaded parts may remain stored in your
+        Amazon S3 bucket. It is recommended to <xref
           href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html"
           format="html" scope="external">configure a <filepath>Lifecycle Rule</filepath></xref> for
-        your bucket to automatically delete incomplete multi-part uploads. </p>
+        your bucket to automatically delete incomplete multi-part uploads.</p>
     </section>
   </body>
 </topic>

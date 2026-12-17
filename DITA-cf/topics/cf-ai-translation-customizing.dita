@@ -33,30 +33,26 @@
         <li id="li_vjr_mv5_1kc"><b><filepath>agent-instructions.md</filepath></b> - An optional file
           located at <filepath>.contentfusion/i18n/agent-instructions.md</filepath> in your
           project's repository. When present, it applies to every translation job that includes it
-          in the workspace. This is the right place for durable, project-wide guidance, such as
-          terminology, style rules, do-not-translate lists, and any other customization described in
-          this section.</li>
+          in the workspace. Use it for ongoing, project-wide guidance, such as terminology, style
+          rules, do-not-translate lists, and other customizations described in this section.</li>
       </ul>
       <p id="p_wjr_mv5_1kc">Use the per-job prompt for one-time requests, and use
-          <filepath>agent-instructions.md</filepath> for guidance that should be applied
-        consistently across translation jobs.</p>
+          <filepath>agent-instructions.md</filepath> for guidance that should apply consistently
+        across translation jobs.</p>
     </section>
     <section id="cf-ai-translation-instructions-references">
       <title>Referencing Other Files</title>
       <p id="p_xjr_mv5_1kc"><filepath>agent-instructions.md</filepath> does not need to contain all
         guidance inline. You can move detailed instructions into separate files, such as a
-        terminology list, a style guide, or a doctype configuration, and reference them from
-          <filepath>agent-instructions.md</filepath>, while also telling the agent when each file is
-        relevant. Refer to each file by using a path relative to
-          <filepath>agent-instructions.md</filepath>.</p>
-      <p id="p_yjr_mv5_1kc">Splitting guidance this way does more than keep things tidy. It allows
-        the agent to load only the instructions needed for a specific job instead of loading every
-        instruction for every job. This is a form of progressive disclosure. For example, guidance
-        about adding a newly translated publication to your multilingual book is relevant only when
-        that publication is translated for the first time, and instructions for translating SVG text
-        are not relevant to an incremental job that does not include SVG files. Keeping such
-        guidance in referenced files, and consulting them only when needed, helps keep each job
-        focused on the current task.</p>
+        terminology list, a style guide, or a doctype configuration. Reference them from
+          <filepath>agent-instructions.md</filepath> and tell the agent when each file is relevant.
+        Refer to each file by using a path relative to
+        <filepath>agent-instructions.md</filepath>.</p>
+      <p id="p_yjr_mv5_1kc">Separate files let the agent load only the instructions needed for a
+        specific job. For example, guidance about adding a translated publication to your
+        multilingual book is relevant only when the publication is translated for the first time.
+        Instructions for translating SVG text are not relevant to an incremental job that does not
+        include SVG files. Referencing separate files helps the agent focus on the current task.</p>
     </section>
     <section id="cf-ai-translation-instructions-use-cases">
       <title>Common Use Cases</title>
@@ -73,9 +69,9 @@
     </section>
     <section id="cf-ai-translation-instructions-do-not-translate">
       <title>Do-Not-Translate Lists</title>
-      <p>To keep specific strings in their original form (product names, code identifiers, or UI
-        labels that ship untranslated), list them and instruct the agent to leave them unchanged
-        wherever they appear. For example:</p>
+      <p>To keep specific strings in their original form, list them and instruct the agent to leave
+        them unchanged wherever they appear. These strings can include product names, code
+        identifiers, or UI labels that ship untranslated. For example:</p>
       <p>
         <codeblock outputclass="language-ini">Never translate the following strings; keep them exactly as written:
 Content Fusion, oXygen, WebHelp, DITA-OT.</codeblock>
@@ -95,11 +91,11 @@ sentence case.</codeblock>
     </section>
     <section id="cf-ai-translation-instructions-svg">
       <title>Translating Text Inside SVG Graphics</title>
-      <p id="p_ikr_mv5_1kc">By default, SVG images are treated as binary assets and copied unchanged
-        into each target language, so the text they contain is not translated. If diagram labels or
-        other text inside your SVG graphics must be localized, you can instruct the agent in
-          <filepath>agent-instructions.md</filepath> to also translate the text content of the SVG
-        files referenced from your content. For example:</p>
+      <p id="p_ikr_mv5_1kc">By default, the agent treats SVG images as binary assets and copies them
+        unchanged into each target language. It does not translate the text they contain. To
+        localize diagram labels or other text in SVG graphics, instruct the agent in
+          <filepath>agent-instructions.md</filepath> to also translate text in the SVG files your
+        content references. For example:</p>
       <p>
         <codeblock outputclass="language-ini">Always translate the text inside referenced SVG images (for example the
 content of &lt;text> and &lt;tspan> elements), leaving all other SVG markup

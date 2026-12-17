@@ -92,9 +92,8 @@
       <ul id="ul_pxp_w13_xjc">
       <li>Paths are <b>relative to the index file's directory</b> (not the workspace root), using
         POSIX <codeph>/</codeph> separators even on Windows.</li>
-      <li>Both source and target paths are required so you can copy the index together with
-        translated files across branches or refactor folder layout without losing the
-        pairing.</li>
+      <li>Both source and target paths are required so you can copy the index and translated files
+            across branches or reorganize folders without losing the pairing.</li>
       <li>Paths must resolve to files inside the workspace.</li>
     </ul></section><section id="section_layout_rules_xjc">
       <title>Layout Rules</title>
@@ -104,11 +103,11 @@
       <li id="li_v51_fv5_1kc">Sort entries by <codeph>lang</codeph>, then by source
               <codeph>href</codeph>, within each file that contains entries.</li>
       <li id="li_w51_fv5_1kc">The agent enforces this order when it writes the file. If you edit the
-            file manually, following the same order helps reduce merge noise.</li>
+            file manually, use the same order to reduce unnecessary merge changes.</li>
     </ul></section><section id="section_sxp_w13_xjc">
       <title>Element: include href</title>
         <p id="p_o3d_4my_zjc"><xmlelement>include href="..."/</xmlelement></p>
-      <p id="p_x51_fv5_1kc">Optional. This element pulls in another index fragment from a path
+      <p id="p_x51_fv5_1kc">Optional. This element includes another index fragment from a path
           relative to the current file's directory. Use it in the following situations:</p>
       <ul id="ul_txp_w13_xjc">
         <li>Several product areas in one repository each maintain their own fragment.</li>
@@ -124,11 +123,10 @@
           French translations in <filepath>.contentfusion/i18n/translation-index-fr.xml</filepath>."</li>
         <li>When the agent updates an existing entry, it edits the file where that entry is
           declared.</li>
-        <li id="li_ev1_fv5_1kc">For entries stored in a separate fragment to be considered when the
-            agent determines what is already translated in a later job, the root index must include
-            that fragment with an <codeph>&lt;include></codeph>. If a fragment is written but not
-            included, it is not consulted, so its files are detected as missing again in the next
-            job.</li>
+        <li id="li_ev1_fv5_1kc">The root index must include a separate fragment with an
+              <codeph>&lt;include></codeph> for the agent to consider its entries in later jobs. If
+            the root index does not include the fragment, the agent does not consult it and detects
+            its files as missing again in the next job.</li>
         <li id="li_fv1_fv5_1kc">Included files must exist. A missing include is an error.</li>
         <li>Circular includes are rejected.</li>
       </ul>
