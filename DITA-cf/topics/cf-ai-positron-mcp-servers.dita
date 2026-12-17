@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="cf-ai-positron-mcp-servers">
+  <title>Connecting AI Positron to MCP Servers</title>
+  <shortdesc>Administrators can add MCP servers that give the <uicontrol>AI Positron</uicontrol>
+    chat more tools. Users sign in from their profile page to servers that require their own
+    account.</shortdesc>
+  <prolog>
+    <metadata>
+      <keywords>
+        <indexterm>MCP servers</indexterm>
+        <indexterm>AI Positron<indexterm>MCP servers</indexterm></indexterm>
+        <indexterm>Connected accounts</indexterm>
+        <indexterm>OAuth<indexterm>MCP servers</indexterm></indexterm>
+      </keywords>
+    </metadata>
+  </prolog>
+  <body>
+    <p id="p_mcp_intro">A Model Context Protocol (MCP) server offers tools that an AI assistant can
+      call, for example, to search a knowledge base or an issue tracker. The MCP servers that an
+      administrator adds are available in the <xref href="cf-ai-positron-overview.dita"
+          ><uicontrol>AI Positron</uicontrol> view</xref> to every user who has access to the AI
+      features: <ph product="fusion">users with the <xref
+          href="cf-roles-user.dita#cf-roles-user/section-author-role"><b>Author</b> platform user
+          role</xref></ph><ph product="fusion-cloud">organization members with the <xref
+          href="cf-roles-user.dita#cf-roles-user/section-author-role"><b>Author</b></xref> or <xref
+          href="cf-roles-user.dita#cf-roles-user/section-contributor-role"
+          ><b>Contributor</b></xref> platform user role</ph>.</p>
+    <section id="section_mcp_add">
+      <title>Adding an MCP Server</title>
+      <p id="p_mcp_where">MCP servers can be added only when the AI features are allowed. <ph
+          product="fusion-cloud">They are managed by organization administrators in the
+            <uicontrol>MCP servers</uicontrol> section of the <xref
+            href="cf-organization-settings.dita">Organization Settings page</xref>, under the
+            <uicontrol>AI Features</uicontrol> section.</ph><ph product="fusion">They are managed in
+          the <uicontrol>MCP servers</uicontrol> section of the <uicontrol>AI</uicontrol> tab of the
+            <xref href="cf-enterprise-configuration.dita">Administration Page</xref>.</ph></p>
+      <ol id="ol_mcp_add">
+        <li>In the <uicontrol>MCP servers</uicontrol> section, click <uicontrol>Add MCP
+            server</uicontrol>.</li>
+        <li>Fill in the fields in the dialog box:<p id="p_yhv_ztw_klc">
+            <dl id="dl_mcp_fields">
+              <dlentry id="dlentry_mcp_name">
+                <dt><uicontrol>Name</uicontrol></dt>
+                <dd>The name shown in the AI chat. It can have up to 32 characters, must start with
+                  a letter or digit, and can contain letters, digits, spaces, hyphens, and
+                  underscores.</dd>
+              </dlentry>
+              <dlentry id="dlentry_mcp_url">
+                <dt><uicontrol>Server URL</uicontrol></dt>
+                <dd>The address of the MCP server, for example
+                    <codeph>https://mcp.example.com/mcp</codeph>. <ph product="fusion-cloud">The URL
+                    must use <codeph>https</codeph> and point to a public host.</ph><ph
+                    product="fusion">The server can also be on your internal network, using
+                      <codeph>http</codeph> or <codeph>https</codeph>. See <xref
+                      href="#cf-ai-positron-mcp-servers/section_mcp_internal_hosts"/>.</ph></dd>
+              </dlentry>
+              <dlentry id="dlentry_mcp_enabled">
+                <dt><uicontrol product="fusion-cloud">Available to members</uicontrol><uicontrol
+                    product="fusion">Available to users</uicontrol></dt>
+                <dd>When selected (the default), the server's tools are offered in the AI chat.
+                  Clear it to remove the server from the chat without deleting its settings.</dd>
+              </dlentry>
+              <dlentry id="dlentry_mcp_auth">
+                <dt><uicontrol>Type</uicontrol></dt>
+                <dd>How <ph keyref="product"/> authenticates to the server:<ul id="ul_mcp_auth">
+                    <li id="li_g3v_ztw_klc"><uicontrol>No authentication</uicontrol> - Use it for
+                      servers that require no sign-in. To send the same headers with every request,
+                      regardless of which user makes it, click <uicontrol>Add header</uicontrol> and
+                      enter the <uicontrol>Header name</uicontrol> (for example,
+                        <codeph>X-Tenant</codeph>) and the <uicontrol>Header value</uicontrol>. You
+                      can view and edit header values in plain text. You can add up to 5 headers.
+                      You cannot set headers that the connection itself uses (such as
+                        <codeph>Host</codeph>, <codeph>Cookie</codeph>, or
+                        <codeph>Content-Type</codeph>). Switching the server to <uicontrol>OAuth
+                        sign-in</uicontrol> removes its headers.<note
+                        id="note_mcp_header_not_secret" type="warning">Do not use headers for
+                        secrets (such as API keys, passwords, or access tokens). For a server that
+                        requires credentials, use <uicontrol>OAuth sign-in</uicontrol>.</note></li>
+                    <li id="li_l3v_ztw_klc"><uicontrol>OAuth sign-in</uicontrol> - Each user signs
+                      in to the server with their own account, and the AI chat uses the server's
+                      tools on their behalf. See <xref
+                        href="#cf-ai-positron-mcp-servers/section_mcp_oauth"/>.</li>
+                  </ul></dd>
+              </dlentry>
+            </dl>
+          </p></li>
+        <li>Click <uicontrol>Save</uicontrol>.</li>
+      </ol>
+      <p id="p_mcp_limit">There can be a maximum of 10 MCP servers<ph product="fusion-cloud"> in an
+          organization</ph>.</p>
+      <p id="p_mcp_secrets">The client secret of a server that uses OAuth sign-in is stored
+        encrypted and is never shown again after it is saved. When you edit the server, leave the
+          <uicontrol>Client secret</uicontrol> field empty to keep the stored value. If you change
+        the <uicontrol>Server URL</uicontrol>, enter the client secret again: a stored secret is sent
+        only to the URL for which it was saved.</p>
+      <p id="p_mcp_edit_delete">Use a server's switch in the list to make it available or
+        unavailable, the edit icon to change its settings, and the delete icon to remove it.</p>
+    </section>
+    <section id="section_mcp_oauth">
+      <title>MCP Servers That Use OAuth Sign-in</title>
+      <p id="p_mcp_oauth_intro">When the <uicontrol>Type</uicontrol> is set to
+          <uicontrol>OAuth sign-in</uicontrol>, <ph keyref="product"/> signs each user in to the
+        server, as described by the MCP authorization specification. It finds the server's
+        authorization server from the server's metadata and signs the user in there. These fields
+        are available:</p>
+      <p id="p_wqg_15w_klc">
+        <dl id="dl_mcp_oauth">
+          <dlentry id="dlentry_mcp_client_id">
+            <dt><uicontrol>Client ID</uicontrol></dt>
+            <dd>The ID of the OAuth client that you registered with the authorization server. Leave
+              it empty if the authorization server lets clients register themselves (dynamic client
+              registration): <ph keyref="product"/> then registers a client at the first
+              sign-in.</dd>
+          </dlentry>
+          <dlentry id="dlentry_mcp_client_secret">
+            <dt><uicontrol>Client secret</uicontrol></dt>
+            <dd>The secret of that client. Leave it empty for a public client.</dd>
+          </dlentry>
+          <dlentry id="dlentry_mcp_scopes">
+            <dt><uicontrol>Scopes</uicontrol></dt>
+            <dd>The scopes requested at sign-in, separated by spaces. Leave it empty to request the
+              scopes that the server lists.</dd>
+          </dlentry>
+          <dlentry id="dlentry_mcp_redirect_uri">
+            <dt>Redirect URI</dt>
+            <dd>The address to which sign-in returns to <ph keyref="product"/>. If you register the
+              client yourself, register this redirect URI with the OAuth provider of the
+              server.</dd>
+          </dlentry>
+        </dl>
+      </p>
+      <note id="note_mcp_atlassian" type="important">Some providers accept sign-ins only from
+        addresses that their own administrators have allowed. For example, for the Atlassian Rovo MCP
+        server (<codeph>https://mcp.atlassian.com/v1/mcp</codeph>), an administrator of your
+        Atlassian organization must add the <uicontrol>Redirect URI</uicontrol> shown in <ph
+          keyref="product"/> to the allowed domains in the Rovo MCP server settings of
+          <uicontrol>Atlassian Administration</uicontrol>. Until then, Atlassian blocks every user's sign-in.</note>
+      <p id="p_mcp_sign_out_changes">Some changes sign users out of the server, so that they sign in
+        again with the new settings:</p>
+      <ul id="ul_mcp_sign_out_changes">
+        <li>Changing the <uicontrol>Server URL</uicontrol>, the <uicontrol>Type</uicontrol>,
+          the <uicontrol>Client ID</uicontrol>, or the <uicontrol>Scopes</uicontrol>.</li>
+        <li>Making the server unavailable to members or deleting it.</li>
+        <li>Deactivating a user signs that user out of all MCP servers.</li>
+      </ul>
+    </section>
+    <section id="section_mcp_sign_in">
+      <title>Signing in to an MCP Server</title>
+      <p id="p_mcp_sign_in_intro">When an organization has MCP servers that use OAuth sign-in, the
+          <xref href="cf-profile-settings.dita">Profile Settings page</xref> of each user shows a
+          <uicontrol>Connected accounts</uicontrol> section. It lists these servers and whether you
+        are signed in to each of them.</p>
+      <ol id="ol_mcp_sign_in">
+        <li>Click your user name in the top-right corner of the interface, then select
+            <uicontrol>Profile</uicontrol>.</li>
+        <li>In the <uicontrol>Connected accounts</uicontrol> section, click <uicontrol>Sign
+            in</uicontrol> next to the server.</li>
+        <li>Sign in with your account on the server provider's page and allow the access it
+          requests. You return to the profile page, which shows that you are signed in.</li>
+        <li>Start a new chat in the <uicontrol>AI Positron</uicontrol> view to use the server's
+          tools.</li>
+      </ol>
+      <p id="p_mcp_sign_in_tool">If you have not signed in to a server yet, or your sign-in has
+        expired, the AI chat offers a single <uicontrol>Sign in to [server name]</uicontrol> tool
+        for that server instead of its own tools. When the AI calls this tool, it gives you a link
+        to the <uicontrol>Connected accounts</uicontrol> section. After you sign in, start a new
+        chat: a chat that was already open keeps the sign-in tool.</p>
+      <p id="p_mcp_sign_out">To stop the AI chat from using a server on your behalf, click
+          <uicontrol>Sign out</uicontrol> next to it in the <uicontrol>Connected accounts</uicontrol>
+        section.</p>
+      <p id="p_mcp_sign_in_cancelled">If you cancel the sign-in on the server provider's
+        page, you return to the profile page and remain signed out of that server. Click
+          <uicontrol>Sign in</uicontrol> again when you need its tools.</p>
+      <p id="p_mcp_sign_in_failed">If the sign-in fails, try again. If it continues to fail, ask an
+        administrator to check the server's settings, such as the client ID and the redirect URI
+        that the OAuth provider has to accept (see <xref
+          href="#cf-ai-positron-mcp-servers/section_mcp_oauth"/>).</p>
+    </section>
+    <section id="section_mcp_internal_hosts" product="fusion">
+      <title>MCP Servers on the Internal Network</title>
+      <p id="p_mcp_internal_hosts">By default, MCP servers can be on internal hosts on your network,
+        using <codeph>http</codeph> or <codeph>https</codeph>. To allow only public hosts, using
+          <codeph>https</codeph>, follow these steps:</p>
+      <ol id="ol_mcp_internal_hosts">
+        <li>On the machine where <ph keyref="product"/> is installed, set this property in the
+            <filepath>/fusion/data/config/api/api.properties</filepath>
+          file:<codeblock id="pre_mcp_internal_hosts" outputclass="language-ini">MCP_PROXY_ALLOW_PRIVATE_HOSTS=false</codeblock></li>
+        <li>Restart the Content Fusion
+          machine:<codeblock id="pre_mcp_restart" outputclass="language-ini">sudo bash /fusion/admin/stop-content-fusion.sh
+sudo bash /fusion/admin/start-content-fusion.sh</codeblock></li>
+      </ol>
+    </section>
+  </body>
+</topic>

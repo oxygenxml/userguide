@@ -16,9 +16,9 @@
     <p id="p_od4_b55_1kc">If a project already contains translated content (created manually, by a
       translation vendor, or with another tool), you do not need to translate it again when you
       start using the translation agent. Instead, have the agent record the existing translations in
-      a <xref href="cf-ai-translation-index.dita">translation index</xref> so they are recognized as
-        <b>current</b> rather than <b>missing</b> the next time you run a translation. See <xref
-        href="cf-ai-translation-running.dita">Running an Incremental Translation</xref> for an
+      a <xref href="cf-ai-translation-index.dita">translation index</xref> so the agent recognizes
+      them as <b>current</b> rather than <b>missing</b> the next time you run a translation. See
+        <xref href="cf-ai-translation-running.dita">Running an Incremental Translation</xref> for an
       explanation of these statuses.</p>
     <section id="cf-ai-translation-importing-steps">
       <title>Building the Index for Existing Translations</title>
@@ -29,20 +29,20 @@
           <codeblock id="codeblock_tr1_snx_xjc" outputclass="language-ini">The files are already translated. Import them into the
 translation index instead of translating them.</codeblock></li>
         <li>The agent pairs each translated file with its source file, following your project's
-            <xref href="cf-ai-translation-project-structure.dita">layout</xref> (or explicit
-          guidance you give it when the pairing is not obvious), and records an index entry for each
-          pair using the source file's current Git blob SHA-1. No content is translated in this
-          step; only the index is written.</li>
+            <xref href="cf-ai-translation-project-structure.dita">layout</xref> or any guidance you
+          provide when the pairing is not obvious. It records an index entry for each pair using the
+          source file's current Git blob SHA-1. The agent writes only the index; it does not
+          translate content in this step.</li>
         <li id="li_sd4_b55_1kc">Review the resulting index and translated files, and then commit
           them.</li>
       </ol>
       <note id="note_xml_lang" type="important">Each translated file must declare its language in
         the <codeph>xml:lang</codeph> attribute on its root element, set to the target language tag
         (for example, <codeph>xml:lang="fr-FR"</codeph> on the <codeph>&lt;topic></codeph> element
-        of a French topic). If a file is missing this attribute, or if the attribute does not match
-        the language being imported, the file is rejected and is not recorded in the index. The
-        agent can add the attribute and retry, but the import is faster and more predictable when
-        the files already include it.</note>
+        of a French topic). If a file lacks this attribute or the value does not match the language
+        being imported, the agent rejects the file and does not record it in the index. The agent
+        can add the attribute and retry, but the import is faster and more predictable when the
+        files already include it.</note>
     </section>
     <section id="cf-ai-translation-importing-verify">
       <title>Verify Before You Rely on It</title>
@@ -52,13 +52,13 @@ translation index instead of translating them.</codeblock></li>
         <li>Spot-check that the imported translations match the source content at the revision
           recorded in the index.</li>
         <li id="li_wd4_b55_1kc">Check for source files that do not have a matching translation.
-          These remain <b>missing</b> and are translated during the next job.</li>
+          These remain <b>missing</b>, and the agent translates them during the next job.</li>
         <li id="li_xd4_b55_1kc">If you are not sure whether a translation is still accurate, leave
           it out of the import or delete its index entry so the agent retranslates it instead of
           treating it as current.</li>
       </ul>
     </section>
     <p>This is a one-time preparation step. Once the index reflects your existing translations,
-      later jobs follow the same incremental workflow as any other project.</p>
+      later jobs follow the same incremental workflow as jobs in any other project.</p>
   </body>
 </topic>
